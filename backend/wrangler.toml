@@ -1,0 +1,9 @@
+name = "veora-api"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+[vars]
+SITE_ORIGIN = "https://YOUR-USERNAME.github.io"
+[[d1_databases]]
+binding = "DB"
+database_name = "veora-cache"
+database_id = "REPLACE-WITH-D1-DATABASE-ID"
