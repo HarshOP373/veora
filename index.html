@@ -1,0 +1,382 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A private personal finance workspace"><title>Veora Money Managment — Personal Finance</title><style>:root{color-scheme:light;--bg:#f3f5f9;--panel:#fff;--ink:#192239;--muted:#596680;--line:#e1e6ef;--accent:#5043dd;--soft:#eeecff;--good:#087b59;--bad:#bd3d51;--shadow:0 2px 5px #18264208;font:16px system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}body.dark{color-scheme:dark;--bg:#14182a;--panel:#1e2439;--ink:#eff1ff;--muted:#adb7d2;--line:#343d56;--accent:#a79fff;--soft:#35315e;--good:#68d9ac;--bad:#ff9bad}aside{background:#141a31;color:#e8ecff;padding:27px 18px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:35px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.6px;text-decoration:none;color:white}.logo,.avatar{display:grid;place-items:center;background:#6859f4;color:white;border-radius:11px;width:36px;height:36px}.aside-end{margin-top:auto;display:flex;align-items:center;gap:10px;font-size:14px}.aside-end small{display:block;color:#b9c1dd}nav{display:grid;gap:5px}nav a{color:#c1c9e7;text-decoration:none;padding:11px 12px;border-radius:9px;font-size:14px;white-space:nowrap}nav a.on,nav a:hover{background:#30295e;color:white}nav b{display:inline-block;width:27px;color:#ab9fff}main{min-width:0}header{padding:16px clamp(16px,3vw,42px);display:flex;justify-content:space-between;align-items:center;background:var(--panel);border-bottom:1px solid var(--line);gap:10px}.crumb,small,.muted{color:var(--muted)}#view{max-width:1500px;margin:auto;padding:26px clamp(16px,3vw,42px) 45px}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1.5px}h2{font-size:19px;letter-spacing:-.3px}h3{font-size:16px}.title{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:24px}.title p,.card p{margin-top:6px}.grid{display:grid;gap:16px;margin-bottom:16px}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.split{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}.tiles{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px;min-width:0;box-shadow:var(--shadow)}.stat{font-weight:800;font-size:clamp(19px,2.6vw,30px);letter-spacing:-.8px;margin:9px 0 1px;overflow-wrap:anywhere}.eyebrow{font-size:14px;color:var(--muted);font-weight:650}.feature{background:linear-gradient(135deg,#4535bd,#29216f);color:white;border-color:transparent}.feature small,.feature .eyebrow{color:#e5e0ff}.actions,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.good{color:var(--good)}.bad{color:var(--bad)}button,input,select,textarea{font:inherit;color:inherit}button,select,input,textarea{border:1px solid var(--line);border-radius:9px;background:var(--panel);padding:8px 11px}button{cursor:pointer;font-weight:650;font-size:14px;min-height:38px}button:hover{border-color:var(--accent)}.primary{background:#5446e5;color:white;border-color:#5446e5}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.table{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:14px}th,td{padding:12px 10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:650}td:last-child,th:last-child{text-align:right}tr:last-child td{border:0}.pill{display:inline-block;border-radius:20px;padding:4px 9px;background:var(--soft);color:var(--accent);font-size:13px;font-weight:600}.lineitem{padding:12px 0;border-bottom:1px solid var(--line)}.lineitem:last-child{border:0}.track{height:8px;background:var(--soft);border-radius:9px;overflow:hidden;margin:9px 0}.track i{display:block;background:var(--accent);height:100%;border-radius:9px}.track .over{background:var(--bad)}.bars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:16px}.barset{text-align:center;font-size:13px;color:var(--muted)}.sticks{height:155px;border-bottom:1px solid var(--line);display:flex;align-items:end;justify-content:center;gap:4px;margin-bottom:7px;background:repeating-linear-gradient(to top,transparent 0,transparent 37px,var(--line) 38px,transparent 39px)}.sticks i{width:24%;max-width:25px;border-radius:5px 5px 0 0;background:#6656ef}.sticks i+ i{background:#43bfa0}.legend{margin-top:12px;font-size:13px}.donut{height:138px;width:138px;border-radius:50%;display:grid;place-items:center;margin:12px auto}.donut span{background:var(--panel);height:98px;width:98px;border-radius:50%;display:grid;place-items:center;font-weight:750;font-size:14px}.empty{color:var(--muted);padding:16px 0}.filters{margin-bottom:14px}dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:min(480px,calc(100% - 26px));padding:22px}dialog::backdrop{background:#10162b88}form label{display:grid;gap:5px;font-size:14px;margin-top:12px}form input,form select,form textarea{width:100%}form .actions{margin-top:17px;justify-content:end}#toast{position:fixed;bottom:18px;right:18px;max-width:calc(100% - 36px);border-radius:10px;background:#23294c;color:white;padding:10px 14px;z-index:2}#toast:empty{display:none}code{overflow-wrap:anywhere}.tools{margin-bottom:15px}.spacer{margin-top:14px}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:800px){body{display:block}aside{height:auto;position:static;padding:13px 16px;gap:11px}nav{display:flex;overflow:auto}.aside-end{display:none}nav a{padding:8px 10px}nav b{width:auto;margin-right:6px}}@media(max-width:580px){.split{grid-template-columns:1fr}.card{padding:14px}.crumb{font-size:13px}.stats{gap:9px}.filters input,.filters select{max-width:100%}}
+
+:root{--bg:#f2f6f4;--panel:#fff;--ink:#172a24;--muted:#546b62;--line:#dbe7e0;--accent:#087a58;--soft:#e5f5ec;--shadow:0 3px 12px #102c2010}
+body.dark{--bg:#102019;--panel:#192d23;--ink:#e9f8ef;--muted:#acd1be;--line:#385548;--accent:#8be9b8;--soft:#254938;--good:#83dfb2}
+aside{background:#10251e;color:#e9f8ee}.brand{letter-spacing:-.9px}.logo,.avatar{background:#b3f2cb;color:#143829}.aside-end small{color:#b3cdbc}
+nav a{color:#c1dacd}nav a.on,nav a:hover{background:#244a39;color:#fff}nav b{color:#a2edbf}
+.primary{background:#086747;color:#fff;border-color:#086747}.primary:hover{background:#075438}
+header{position:sticky;top:0;z-index:1}.feature{background:linear-gradient(125deg,#113f30,#086d4f);color:#fff}.feature .eyebrow,.feature small{color:#d0f2df}
+h1{font-weight:800}h2{font-weight:750}.card{border-radius:20px}.stats .card{min-height:118px}.card a{color:var(--accent);font-size:14px;font-weight:700}
+.sticks i{background:#127954}.sticks i+i{background:#8ed5a7}.track i{background:#127954}
+.section-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:9px}
+.forecast-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.day-name{text-align:center;font-size:13px;color:var(--muted);padding:6px 0}.day{min-height:66px;padding:7px;border:1px solid var(--line);border-radius:9px;font-size:14px}.day small{display:block;overflow-wrap:anywhere}.day.due{background:var(--soft)}.day.today{outline:2px solid var(--accent);outline-offset:-2px}
+.report-bars{display:grid;gap:9px;margin-top:14px}.report-bars .track{margin:4px 0 0}.hero-caption{display:flex;align-items:center;gap:8px;margin-top:13px}.hero-caption strong{font-size:14px}.hero-caption .pill{background:#ffffff21;color:white}
+@media(max-width:800px){header{position:static}}@media(max-width:480px){.forecast-grid{gap:3px}.day{min-height:53px;padding:3px}.day small{font-size:10px}.stats .card{min-height:auto}}
+@media(prefers-reduced-motion:no-preference){button,nav a{transition:background-color .15s,border-color .15s}}
+</style></head><body>
+<aside><a class="brand" href="#overview"><span class="logo">◈</span> Veora Money Managment</a><nav aria-label="Workspace"></nav><div class="aside-end"><span class="avatar">V</span><div>Personal workspace<small>Browser storage</small></div></div></aside>
+<main><header><div class="crumb" id="crumb"></div><div class="actions"><button id="theme" aria-label="Toggle color theme">◐</button><button class="primary" data-do="new:tx">＋ Add transaction</button></div></header><section id="view"></section></main>
+<dialog id="dialog"><form id="editor"></form></dialog><div id="toast" role="status" aria-live="polite"></div><input id="file" type="file" hidden><script>'use strict';
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => crypto.randomUUID?.() ?? Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2, "0")).join("");
+const iso = d => [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const today = iso(new Date());
+const monthAt = n => iso(new Date(new Date().getFullYear(),new Date().getMonth()+n,1)).slice(0,7);
+const money = n => new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:n%100?2:0}).format(n/100);
+const sum = (rows,fn) => rows.reduce((total,row)=>total+fn(row),0);
+const key = 'moneyframe-v1';
+const builtInCategories = ['Housing','Food','Transport','Shopping','Utilities','Education','Health','Entertainment','Other','Salary','Allowance'];
+const collections = ['tx','accounts','budgets','goals','bills','rules'];
+const views = {overview:['◈','Overview'],transactions:['▤','Transactions'],accounts:['▣','Accounts'],budgets:['◫','Budgets'],goals:['◎','Savings goals'],bills:['◷','Recurring bills'],calendar:['▦','Bill calendar'],reports:['▥','Reports'],debt:['◇','Debt calculator'],settings:['⚙','Settings']};
+const blank = () => ({tx:[],accounts:[],budgets:[],goals:[],bills:[],rules:[],categories:[],demo:false,dark:false});
+function sample(){
+  const s=blank(); s.demo=true;
+  s.accounts=[{id:'bank',name:'Main bank',kind:'Bank',opening:6200000},{id:'cash',name:'Cash wallet',kind:'Cash',opening:280000},{id:'reserve',name:'Savings',kind:'Savings',opening:9200000},{id:'card',name:'Credit card',kind:'Credit card',opening:-1450000}];
+  const entries=[['Monthly income','Salary',56000,'income',1],['Rent','Housing',15500,'expense',2],['Groceries','Food',3300,'expense',5],['Metro pass','Transport',900,'expense',6],['Internet','Utilities',799,'expense',8],['Coffee & snacks','Food',1250,'expense',10],['Books','Education',2500,'expense',12],['Online order','Shopping',1999,'expense',13]];
+  for(let i=-5;i<=0;i++) for(const [name,category,amount,type,day] of entries){
+    const date=monthAt(i)+'-'+String(day).padStart(2,'0');
+    if(date>today) continue;
+    s.tx.push({id:uid(),name,category,amount:(amount+(i?Math.abs(i)*((day%3)*92):0))*100,type,date,account:'bank',to:'',note:''});
+  }
+  s.budgets=[['Housing',17000],['Food',6000],['Shopping',4500],['Transport',3000],['Utilities',2000]].map(([category,amount])=>({id:uid(),category,amount:amount*100,month:monthAt(0)}));
+  s.goals=[{id:uid(),name:'Emergency fund',amount:10000000,saved:4850000,date:monthAt(5)+'-15'},{id:uid(),name:'New laptop',amount:6500000,saved:1950000,date:monthAt(8)+'-15'}];
+  s.bills=[{id:uid(),name:'Internet plan',category:'Utilities',amount:79900,date:monthAt(1)+'-08',frequency:'Monthly',account:'bank'},{id:uid(),name:'Music subscription',category:'Entertainment',amount:14900,date:monthAt(1)+'-12',frequency:'Monthly',account:'bank'}];
+  return s;
+}
+let state; try{state=JSON.parse(localStorage.getItem(key))||sample()}catch{state=sample()}
+let month=monthAt(0), filter={q:'',type:'',account:''}, timer, debtResult='';
+let page=()=>Object.hasOwn(views,location.hash.slice(1))?location.hash.slice(1):'overview';
+function notify(message){$('#toast').textContent=message;clearTimeout(timer);timer=setTimeout(()=>$('#toast').textContent='',3800)}
+function save(next=state){
+  try{localStorage.setItem(key,JSON.stringify(next));state=next;render();return true}catch{notify('Could not save. Check browser storage and try again.');return false}
+}
+const btn = (label,act,primary=false) => '<button type="button" '+(primary?'class="primary" ':'')+'data-do="'+esc(act)+'">'+esc(label)+'</button>';
+const heading = (title,sub,tools='') => '<div class="title"><div><h1>'+title+'</h1><p class="muted">'+sub+'</p></div><div class="actions">'+tools+'</div></div>';
+const card = (content,cls='') => '<div class="card '+cls+'">'+content+'</div>';
+const stack = (items,cls='tiles') => '<div class="grid '+cls+'">'+items.join('')+'</div>';
+const empty = s => '<p class="empty">'+s+'</p>';
+const dateText = d => new Date(d+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const sorted = rows => [...rows].sort((a,b)=>b.date.localeCompare(a.date));
+const byMonth = m => state.tx.filter(t=>t.date.startsWith(m));
+const income = rows => sum(rows,t=>t.type==='income'?t.amount:0);
+const spend = rows => sum(rows,t=>t.type==='expense'?t.amount:0);
+const accountName = id => state.accounts.find(a=>a.id===id)?.name ?? 'Unassigned';
+const balance = a => a.opening+sum(state.tx,t=>(t.account===a.id?(t.type==='income'?t.amount:-t.amount):0)+(t.type==='transfer'&&t.to===a.id?t.amount:0));
+function previousMonth(value){
+  const d=new Date(value+'-01T12:00:00');
+  d.setMonth(d.getMonth()-1);
+  return iso(d).slice(0,7);
+}
+function billCalendar(){
+  const first=new Date(month+'-01T12:00:00');
+  const year=first.getFullYear(), m=first.getMonth();
+  const days=new Date(year,m+1,0).getDate();
+  const bills=state.bills.filter(b=>b.date.startsWith(month)).sort((a,b)=>a.date.localeCompare(b.date));
+  const cells=Array.from({length:first.getDay()},()=>'<div aria-hidden="true"></div>');
+  for(let day=1;day<=days;day++){
+    const date=month+'-'+String(day).padStart(2,'0');
+    const due=bills.filter(b=>b.date===date);
+    cells.push('<div class="day '+(due.length?'due ':'')+(date===today?'today':'')+'"><strong>'+day+'</strong>'+(due.length?'<small>'+money(sum(due,b=>b.amount))+'</small>':'')+'</div>');
+  }
+  return stack([metric('Scheduled bills',String(bills.length),'Next due dates in selected month'),metric('Scheduled total',money(sum(bills,b=>b.amount)),'Current bill amounts','feature')])+
+    card('<div class="section-top"><h2>'+first.toLocaleDateString('en-IN',{month:'long',year:'numeric'})+'</h2><a href="#bills">Manage recurring bills</a></div><div class="forecast-grid">'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>'<span class="day-name">'+d+'</span>').join('')+cells.join('')+'</div>')+
+    '<div class="spacer">'+card('<h2>Due this month</h2>'+(bills.length?bills.map(b=>'<div class="row between lineitem"><div><strong>'+esc(b.name)+'</strong><br><small>'+dateText(b.date)+' · '+esc(accountName(b.account))+'</small></div><strong>'+money(b.amount)+'</strong></div>').join(''):empty('No bills are scheduled for this month.')))+'</div>';
+}
+function paymentOutlook(){
+  const end=new Date(today+'T12:00:00');
+  end.setDate(end.getDate()+30);
+  const cutoff=iso(end);
+  const bills=state.bills.filter(b=>b.date<=cutoff);
+  const due=sum(bills,b=>b.amount);
+  const overdue=sum(bills,b=>b.date<today?b.amount:0);
+  const liquid=sum(state.accounts,a=>['Bank','Cash','Savings'].includes(a.kind)?balance(a):0);
+  return '<div class="section-top"><h2>30-day bill outlook</h2><a href="#calendar">Open bill calendar</a></div><div class="row between lineitem"><span>Cash, bank and savings</span><strong>'+money(liquid)+'</strong></div><div class="row between lineitem"><span>Next scheduled payments</span><strong>'+money(due)+'</strong></div><div class="row between lineitem"><span>Available after scheduled bills</span><strong class="'+(liquid<due?'bad':'good')+'">'+money(liquid-due)+'</strong></div><p class="muted">'+(overdue?money(overdue)+' overdue. ':'')+'Includes the next recorded due date per bill and uses current balances.</p>';
+}
+function monthReview(){
+  const current=byMonth(month), previous=byMonth(previousMonth(month));
+  const lines=[['Income',income(current),income(previous)],['Spending',spend(current),spend(previous)],['Net cash flow',income(current)-spend(current),income(previous)-spend(previous)]];
+  return '<h2>Month over month</h2><div class="table"><table><thead><tr><th>Metric</th><th>Selected month</th><th>Previous month</th><th>Change</th></tr></thead><tbody>'+lines.map(([label,now,prior])=>'<tr><td>'+label+'</td><td>'+money(now)+'</td><td>'+money(prior)+'</td><td>'+(now>prior?'+':'')+money(now-prior)+'</td></tr>').join('')+'</tbody></table></div>';
+}
+function categorySettings(){
+  const tags=(state.categories||[]).map(c=>'<span class="pill">'+esc(c)+'</span>').join(' ');
+  return card('<h2>Custom categories</h2><p class="muted">Use your own categories in transactions, budgets, bills and import rules.</p><form id="categories">'+field('category','Category name','text','','maxlength="45"')+'<button class="primary spacer">Add category</button></form><div class="actions spacer">'+tags+'</div>');
+}
+const monthPicker = () => '<label class="row">Month <input aria-label="Reporting month" id="month" type="month" value="'+month+'"></label>';
+const metric = (label,amount,caption,cls='') => card('<div class="eyebrow">'+label+'</div><div class="stat">'+amount+'</div><small>'+caption+'</small>',cls);
+const progress = (used,total) => '<div class="track" role="progressbar" aria-label="Progress" aria-valuenow="'+Math.min(100,Math.round(100*used/total))+'"><i class="'+(used>total?'over':'')+'" style="width:'+Math.min(100,100*used/total)+'%"></i></div>';
+function cashChart(){
+  const start=new Date(month+'-01T12:00:00');
+  const data=Array.from({length:6},(_,i)=>{
+    const d=new Date(start.getFullYear(),start.getMonth()+i-5,1), rows=byMonth(iso(d).slice(0,7));
+    return [d.toLocaleDateString('en-IN',{month:'short'}),income(rows),spend(rows)];
+  });
+  const max=Math.max(1,...data.flatMap(d=>d.slice(1)));
+  return '<h2>Cash flow</h2><p class="muted">Income and spending over six months</p><div class="bars">'+data.map(([label,income,spent])=>'<div class="barset" aria-label="'+label+' income '+money(income)+', spending '+money(spent)+'"><div class="sticks" title="Income '+money(income)+' · Spending '+money(spent)+'"><i style="height:'+100*income/max+'%"></i><i style="height:'+100*spent/max+'%"></i></div>'+label+'</div>').join('')+'</div><p class="legend"><span style="color:#796af4">●</span> Income &nbsp; <span style="color:#43bfa0">●</span> Spending</p>';
+}
+function breakdown(){
+  const rows=byMonth(month), total=spend(rows), colors=['#167653','#5ab889','#efab47','#507bd5','#9868c6','#dc7588'];
+  const grouped=new Map();
+  for(const t of rows.filter(x=>x.type==='expense')) grouped.set(t.category,(grouped.get(t.category)||0)+t.amount);
+  const data=[...grouped].sort((a,b)=>b[1]-a[1]);
+  let at=0;
+  const slices=data.map(([,n],i)=>{const end=at+100*n/total;const slice=colors[i%colors.length]+' '+at+'% '+end+'%';at=end;return slice});
+  return '<h2>Spending breakdown</h2>'+(total?'<div class="donut" aria-hidden="true" style="background:conic-gradient('+(slices.length===1?slices[0]+', '+slices[0]:slices.join(','))+')"><span>'+money(total)+'</span></div>'+data.map(([label,n],i)=>'<div class="row between lineitem"><span><span style="color:'+colors[i%colors.length]+'">●</span> '+esc(label)+'</span><strong>'+money(n)+'</strong></div>').join(''):empty('No spending in this month.'));
+}
+function ledger(rows,edit=true){
+  if(!rows.length)return empty('No transactions match this view.');
+  return '<div class="table"><table><thead><tr><th>Description</th><th>Date</th><th>Category</th><th>Account</th><th>Amount</th>'+(edit?'<th>Actions</th>':'')+'</tr></thead><tbody>'+rows.map(t=>'<tr><td><strong>'+esc(t.name)+'</strong>'+(t.note?'<br><small>'+esc(t.note)+'</small>':'')+'</td><td>'+dateText(t.date)+'</td><td><span class="pill">'+esc(t.type==='transfer'?'Transfer':t.category)+'</span></td><td>'+esc(accountName(t.account))+(t.type==='transfer'?' / '+esc(accountName(t.to)):'')+'</td><td class="'+(t.type==='income'?'good':t.type==='expense'?'bad':'')+'">'+(t.type==='income'?'+':t.type==='expense'?'−':'')+money(t.amount)+'</td>'+(edit?'<td>'+btn('Edit','edit:tx:'+t.id)+'</td>':'')+'</tr>').join('')+'</tbody></table></div>';
+}
+function budgetRows(edit){
+  const rows=state.budgets.filter(x=>x.month===month);
+  return rows.length?rows.map(b=>{
+    const used=sum(byMonth(month),t=>t.type==='expense'&&t.category===b.category?t.amount:0);
+    return '<div class="lineitem"><div class="row between"><strong>'+esc(b.category)+'</strong>'+(edit?btn('Edit','edit:budgets:'+b.id):'')+'</div>'+progress(used,b.amount)+'<div class="row between"><small>'+money(used)+' of '+money(b.amount)+'</small><small class="'+(used>b.amount?'bad':'')+'">'+money(Math.abs(b.amount-used))+(used>b.amount?' over':' left')+'</small></div></div>';
+  }).join(''):empty('No category limits for this month.');
+}
+function billRows(edit){
+  const rows=[...state.bills].sort((a,b)=>a.date.localeCompare(b.date)); 
+  return rows.length?rows.map(b=>'<div class="row between lineitem"><div><strong>'+esc(b.name)+'</strong><br><small class="'+(b.date<today?'bad':'')+'">'+dateText(b.date)+' · '+esc(b.frequency)+(b.date<today?' · Overdue':'')+'</small></div><div class="actions"><strong>'+money(b.amount)+'</strong>'+(edit?btn('Record payment','pay:bills:'+b.id)+btn('Edit','edit:bills:'+b.id):'')+'</div></div>').join(''):empty('No upcoming bills.');
+}
+const option = (value,label,selected) => '<option value="'+esc(value)+'" '+(value===selected?'selected':'')+'>'+esc(label)+'</option>';
+const accountOptions = current => state.accounts.map(a=>option(a.id,a.name,current)).join('');
+function render(){
+  const view=page(), rows=byMonth(month), earned=income(rows), used=spend(rows);
+  document.body.classList.toggle('dark',!!state.dark);
+  $('nav').innerHTML=Object.entries(views).map(([k,[icon,label]])=>'<a href="#'+k+'" '+(view===k?'class="on" aria-current="page"':'')+'><b aria-hidden="true">'+icon+'</b>'+label+'</a>').join('');
+  $('#crumb').textContent=views[view][1]+(state.demo?' / Sample data':'');
+  let html='';
+  if(view==='overview') html=heading('Financial overview','See your balances, spending and upcoming payments.',monthPicker())+
+    stack([metric('Net worth',money(sum(state.accounts,balance)),'Current account balances','feature'),metric('Income',money(earned),'In selected month'),metric('Spending',money(used),'In selected month'),metric('Net cash flow',money(earned-used),'Income less spending')],'stats')+
+    stack([card(cashChart()),card(breakdown())],'split')+
+    stack([card('<div class="row between"><h2>Recent transactions</h2><a href="#transactions">View ledger</a></div>'+ledger(sorted(rows).slice(0,5),false)),card('<h2>Budget status</h2>'+budgetRows(false))],'split')+stack([card(paymentOutlook()),card('<div class="row between"><h2>Upcoming bills</h2><a href="#bills">View bills</a></div>'+billRows(false))],'split');
+  if(view==='transactions') {
+    const q=filter.q.toLowerCase();
+    html=heading('Transactions','Search, filter and manage income, expenses and transfers.',btn('Import CSV','import')+btn('Export CSV','csv'))+card('<div class="row filters"><input id="search" placeholder="Search description, category or note" aria-label="Search transactions" value="'+esc(filter.q)+'"><select id="typefilter" aria-label="Transaction type">'+['','income','expense','transfer'].map(t=>option(t,t||'All types',filter.type)).join('')+'</select><select id="accountfilter" aria-label="Account">'+option('','All accounts',filter.account)+accountOptions(filter.account)+'</select><label class="row">Month <input id="txmonth" type="month" value="'+esc(filter.month||'')+'"></label>'+btn('Clear filters','clearfilters')+'</div><div id="ledger">'+ledger(sorted(state.tx.filter(t=>(!filter.month||t.date.startsWith(filter.month))&&(!filter.type||t.type===filter.type)&&(!filter.account||t.account===filter.account||t.to===filter.account)&&[t.name,t.category,t.note].join(' ').toLowerCase().includes(q))))+'</div>');
+  }
+  if(view==='accounts') html=heading('Accounts','Track bank accounts, cash, savings, investments and liabilities.',btn('Add account','new:accounts',true))+
+    stack([metric('Net worth',money(sum(state.accounts,balance)),'All asset and liability balances','feature'),metric('Positive balances',money(sum(state.accounts,a=>Math.max(0,balance(a)))),'Across your accounts'),metric('Negative balances',money(sum(state.accounts,a=>-Math.min(0,balance(a)))),'Across your accounts')])+
+    (state.accounts.length?stack(state.accounts.map(a=>card('<div class="row between"><h2>'+esc(a.name)+'</h2>'+btn('Edit','edit:accounts:'+a.id)+'</div><p class="muted">'+esc(a.kind)+'</p><div class="stat">'+money(balance(a))+'</div>'))):card(empty('Add your first account to start tracking balances.')));
+  if(view==='budgets') html=heading('Monthly budgets','Set category limits and see what is left to spend.',monthPicker()+btn('Copy previous month','copy')+btn('Add budget','new:budgets',true))+card('<h2>Category limits</h2>'+budgetRows(true));
+  if(view==='goals') html=heading('Savings goals','Track amounts set aside and target dates.',btn('Add goal','new:goals',true))+(state.goals.length?stack(state.goals.map(g=>card('<div class="row between"><h2>'+esc(g.name)+'</h2>'+btn('Edit','edit:goals:'+g.id)+'</div><p class="muted">Target '+dateText(g.date)+'</p><div class="stat">'+money(g.saved)+'</div><small>of '+money(g.amount)+'</small>'+progress(g.saved,g.amount)+btn('Update savings','edit:goals:'+g.id)))):card(empty('Add a savings goal to track your progress.')));
+  if(view==='bills') html=heading('Recurring bills','Record a payment to log the expense and advance its next due date.',btn('Add bill','new:bills',true))+card('<h2>Payment schedule</h2>'+billRows(true));
+  if(view==='reports') html=heading('Reports','Review how your money moved in the selected month.',monthPicker())+stack([metric('Income',money(earned),'Selected month'),metric('Spending',money(used),'Selected month'),metric('Savings rate',earned?Math.round(100*(earned-used)/earned)+'%':'—','Net cash flow as a share of income')])+stack([card(cashChart()),card(breakdown())],'split')+card(monthReview());
+  if(view==='calendar') html=heading('Bill calendar','See the next scheduled payments for each day.',monthPicker())+billCalendar();
+  if(view==='debt') html=heading('Debt calculator','Estimate repayment for a fixed-rate balance with monthly compounding.')+stack([card('<h2>Payoff estimate</h2><form id="debt">'+field('balance','Balance (₹)','number','25000','min="0.01" step=".01"')+field('apr','Annual interest rate (%)','number','18','min="0" max="1000" step=".01"')+field('payment','Monthly payment (₹)','number','2500','min="0.01" step=".01"')+field('extra','Extra monthly payment (₹)','number','0','min="0" step=".01"')+'<button class="primary spacer">Calculate payoff</button></form><div id="result" class="spacer" aria-live="polite">'+debtResult+'</div>')],'split');
+  if(view==='settings') html=heading('Settings','Manage your data and import rules.')+stack([card('<h2>Backups and data</h2><p class="muted">Records are saved to this browser. Export JSON to move or restore your workspace.</p><div class="actions spacer">'+btn('Back up JSON','backup')+btn('Restore JSON','restore')+btn(state.demo?'Start with a blank workspace':'Clear workspace','reset')+'</div><p class="muted">CSV imports accept Veora Money Managment exports or columns <code>date,description,amount,type,category,account</code>. Dates use YYYY-MM-DD and amounts are in rupees.</p><div class="actions spacer">'+btn('Download CSV template','template')+'</div>'),card('<div class="row between"><h2>Categorization rules</h2>'+btn('Add rule','new:rules')+'</div><p class="muted">The first description match supplies a category when a new transaction has none.</p>'+ (state.rules.length?state.rules.map(r=>'<div class="row between lineitem"><span>'+esc(r.match)+' → '+esc(r.category)+'</span>'+btn('Edit','edit:rules:'+r.id)+'</div>').join(''):empty('No rules yet.'))),categorySettings()]);
+  $('#view').innerHTML=html;
+}
+function field(name,label,type,value='',attrs=''){
+  return '<label>'+label+'<input required name="'+name+'" type="'+type+'" value="'+esc(value)+'" '+attrs+'></label>';
+}
+const select=(name,label,options)=>'<label>'+label+'<select name="'+name+'">'+options+'</select></label>';
+const amountField=(name,label,value='',min='.01')=>field(name,label,'number',value===''?'':value/100,'min="'+min+'" max="1000000000000" step=".01"');
+const availableCategories=()=>[...new Set([...builtInCategories,...(state.categories||[]),...state.tx.filter(t=>t.type!=='transfer').map(t=>t.category),...state.budgets.map(b=>b.category),...state.bills.map(b=>b.category),...state.rules.map(r=>r.category)])];
+const catOptions=(current,auto=false)=>(auto?option('','Automatic category',current):'')+availableCategories().map(c=>option(c,c,current)).join('');
+const form=$('#editor'), dialog=$('#dialog');
+let editing=null;
+const labelFor={tx:'transaction',accounts:'account',budgets:'budget',goals:'goal',bills:'bill',rules:'rule'};
+function editor(group,id='',type=''){
+  if(['tx','bills'].includes(group)&&!state.accounts.length){notify('Add an account first.');location.hash='accounts';editor('accounts');return}
+  const row=state[group].find(r=>r.id===id)||{};
+  editing={group,id};
+  const name=field('name','Description','text',row.name,'maxlength="100"');
+  let fields='';
+  if(group==='tx') {
+    type=type||row.type||'expense';
+    fields=select('type','Type',['expense','income','transfer'].map(x=>option(x,x[0].toUpperCase()+x.slice(1),type)).join(''))+name+amountField('amount','Amount (₹)',row.amount)+field('date','Date','date',row.date||today)+select('account',type==='transfer'?'From account':'Account',accountOptions(row.account))+(type==='transfer'?select('to','To account',accountOptions(row.to)):select('category','Category',catOptions(row.category,true)))+'<label>Note<textarea name="note" maxlength="500">'+esc(row.note)+'</textarea></label>';
+  }
+  if(group==='accounts') fields=field('name','Account name','text',row.name,'maxlength="100"')+select('kind','Account type',['Bank','Cash','Savings','Credit card','Loan','Investment','Other'].map(x=>option(x,x,row.kind)).join(''))+amountField('opening','Opening balance (₹). Enter debt as a negative number.',row.opening??0,'-1000000000000');
+  if(group==='budgets') fields=select('category','Category',catOptions(row.category))+amountField('amount','Monthly limit (₹)',row.amount)+field('month','Month','month',row.month||month);
+  if(group==='goals') fields=field('name','Goal name','text',row.name,'maxlength="100"')+amountField('amount','Target (₹)',row.amount)+amountField('saved','Saved so far (₹)',row.saved??0,'0')+field('date','Target date','date',row.date||today);
+  if(group==='bills') fields=name+amountField('amount','Payment amount (₹)',row.amount)+field('date','Next due date','date',row.date||today)+select('frequency','Repeats',['Weekly','Monthly','Yearly','Once'].map(x=>option(x,x,row.frequency||'Monthly')).join(''))+select('category','Category',catOptions(row.category))+select('account','Pay from',accountOptions(row.account));
+  if(group==='rules') fields=field('match','Description contains','text',row.match,'maxlength="100"')+select('category','Assign category',catOptions(row.category));
+  form.innerHTML='<h2>'+(id?'Edit ':'Add ')+labelFor[group]+'</h2>'+fields+'<div class="actions">'+(id?btn('Delete','delete'):'')+btn('Cancel','cancel')+'<button class="primary">Save</button></div>';
+  if(!dialog.open) dialog.showModal();
+}
+const cents=s=>Math.round(Number(s)*100);
+const defaultCat=(name,type)=>state.rules.find(r=>name.toLowerCase().includes(r.match.toLowerCase()))?.category||(type==='income'?'Salary':'Other');
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const {group,id}=editing;
+  const row=Object.fromEntries(new FormData(form));
+  for(const key of Object.keys(row))row[key]=row[key].trim();
+  if(('name' in row&&!row.name)||('match' in row&&!row.match)){notify('Enter a name or description.');return}
+  for(const k of ['amount','saved','opening']) if(k in row) row[k]=cents(row[k]);
+  if(group==='tx'){
+    if(row.type==='transfer'&&row.to===row.account){notify('Choose two different accounts.');return}
+    row.category=row.type==='transfer'?'Transfer':row.category||defaultCat(row.name,row.type);
+    row.to=row.type==='transfer'?row.to:'';
+  }
+  if(group==='budgets'&&state.budgets.some(b=>b.id!==id&&b.month===row.month&&b.category===row.category)){notify('This category already has a limit for that month.');return}
+  row.id=id||uid();
+  const next={...state,[group]:id?state[group].map(r=>r.id===id?row:r):[...state[group],row]};
+  if(save(next)){dialog.close();notify('Saved.')}
+});
+function download(name,content,type){
+  const url=URL.createObjectURL(new Blob([content],{type}));
+  const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+const csvCell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+const columns='date,description,amount,type,category,account,to,note';
+function exportCsv(){
+  const rows=sorted(state.tx).map(t=>[t.date,t.name,(t.amount/100).toFixed(2),t.type,t.category,accountName(t.account),t.to?accountName(t.to):'',t.note].map(csvCell).join(','));
+  download('veora-transactions.csv',[columns,...rows].join('\r\n'),'text/csv;charset=utf-8');
+}
+function parseCsv(input){
+  const rows=[];let row=[], value='', quoted=false;
+  for(let i=0;i<input.length;i++){
+    const c=input[i];
+    if(quoted){if(c==='"'&&input[i+1]==='"'){value+='"';i++}else if(c==='"')quoted=false;else value+=c}
+    else if(c==='"'&&!value)quoted=true;
+    else if(c===','){row.push(value);value=''}
+    else if(c==='\r'||c==='\n'){if(c==='\r'&&input[i+1]==='\n')i++;row.push(value);if(row.some(Boolean))rows.push(row);row=[];value=''}
+    else value+=c;
+  }
+  if(quoted)throw Error('An imported CSV field has an unclosed quote.');
+  row.push(value);if(row.some(Boolean))rows.push(row);
+  return rows;
+}
+const validDate = d => typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d;
+function importCsv(raw){
+  const [header,...lines]=parseCsv(raw.replace(/^\uFEFF/,''));
+  if(!header)throw Error('The CSV is empty.');
+  const cols=header.map(s=>s.trim().toLowerCase());
+  if(!['date','description','amount'].every(c=>cols.includes(c)))throw Error('Include date, description and amount columns.');
+  const next=structuredClone(state);
+  const getAccount=name=>{
+    let a=next.accounts.find(a=>a.name.toLowerCase()===name.toLowerCase());
+    if(!a){a={id:uid(),name,kind:'Other',opening:0};next.accounts.push(a)}
+    return a.id;
+  };
+  const fingerprint=t=>JSON.stringify([t.date,t.name,t.amount,t.type,t.category,t.account,t.to,t.note]);
+  const seen=new Set(next.tx.map(fingerprint));
+  let count=0, skipped=0;
+  for(const [index,line] of lines.entries()){
+    const o=Object.fromEntries(cols.map((c,i)=>[c,(line[i]||'').trim()]));
+    const signed=cents(o.amount.replace(/,/g,''));
+    const type=o.type?.toLowerCase()||(signed<0?'expense':'income');
+    if(!validDate(o.date)||!o.description||!Number.isSafeInteger(signed)||!signed||!['income','expense','transfer'].includes(type)||type==='transfer'&&!o.to)throw Error('Check date, description, type and amount in CSV row '+(index+2)+'.');
+    const account=getAccount(o.account||'Imported account'),to=type==='transfer'?getAccount(o.to):'';
+    if(account===to)throw Error('A transfer requires different accounts in CSV row '+(index+2)+'.');
+    const tx={id:uid(),date:o.date,name:o.description,amount:Math.abs(signed),type,category:type==='transfer'?'Transfer':o.category||defaultCat(o.description,type),account,to,note:o.note||''};
+    const sig=fingerprint(tx);
+    if(seen.has(sig)){skipped++;continue}
+    seen.add(sig);next.tx.push(tx);count++;
+  }
+  if(save(next))notify('Imported '+count+' · Skipped '+skipped+' duplicate rows.');
+}
+function restore(raw){
+  const s=JSON.parse(raw);
+  const strings=(r,keys)=>keys.every(k=>typeof r[k]==='string');
+  const whole=(n,min=0)=>Number.isSafeInteger(n)&&n>=min;
+  const shape={
+    accounts:r=>strings(r,['name','kind'])&&whole(r.opening,Number.MIN_SAFE_INTEGER),
+    tx:r=>strings(r,['name','account','to','category','note'])&&validDate(r.date)&&whole(r.amount,1)&&['income','expense','transfer'].includes(r.type),
+    budgets:r=>strings(r,['category','month'])&&validDate(r.month+'-01')&&whole(r.amount,1),
+    goals:r=>strings(r,['name'])&&validDate(r.date)&&whole(r.amount,1)&&whole(r.saved),
+    bills:r=>strings(r,['name','account','category'])&&validDate(r.date)&&whole(r.amount,1)&&['Weekly','Monthly','Yearly','Once'].includes(r.frequency),
+    rules:r=>strings(r,['match','category'])&&!!r.match.trim()
+  };
+  if(!s||(s.categories!==undefined&&(!Array.isArray(s.categories)||!s.categories.every(c=>typeof c==='string'&&c.trim())))||!collections.every(k=>Array.isArray(s[k])&&s[k].every(r=>r&&typeof r.id==='string'&&shape[k](r))&&new Set(s[k].map(r=>r.id)).size===s[k].length))throw Error('Choose a valid Veora Money Managment JSON backup.');
+  const ids=new Set(s.accounts.map(a=>a.id));
+  if(s.tx.some(t=>!ids.has(t.account)||t.type==='transfer'&&(!ids.has(t.to)||t.to===t.account))||s.bills.some(b=>!ids.has(b.account)))throw Error('The backup contains invalid account references.');
+  if(confirm('Replace the current workspace with this backup?')&&save({...s,demo:!!s.demo,dark:!!s.dark}))notify('Workspace restored.');
+}
+function payBill(id){
+  const b=state.bills.find(r=>r.id===id);
+  if(!b||!confirm('Record '+b.name+' as paid today?'))return;
+  const next=structuredClone(state);
+  next.tx.push({id:uid(),name:b.name,amount:b.amount,type:'expense',category:b.category,date:today,account:b.account,to:'',note:'Recurring bill'});
+  if(b.frequency==='Once')next.bills=next.bills.filter(r=>r.id!==id);
+  else{
+    const [y,m,d]=b.date.split('-').map(Number);
+    const date=b.frequency==='Weekly'?new Date(y,m-1,d+7):new Date(y,m-1+(b.frequency==='Yearly'?12:1),1);
+    if(b.frequency!=='Weekly')date.setDate(Math.min(d,new Date(date.getFullYear(),date.getMonth()+1,0).getDate()));
+    next.bills.find(r=>r.id===id).date=iso(date);
+  }
+  if(save(next))notify('Payment recorded.');
+}
+function remove(){
+  const {group,id}=editing;
+  if(group==='accounts'&&(state.tx.some(t=>t.account===id||t.to===id)||state.bills.some(b=>b.account===id))){notify('Move or remove linked transactions and bills first.');return}
+  if(confirm('Delete this '+labelFor[group]+'?')&&save({...state,[group]:state[group].filter(r=>r.id!==id)})){dialog.close();notify('Deleted.')}
+}
+function copyBudgets(){
+  const date=new Date(month+'-01T12:00:00');
+  date.setMonth(date.getMonth()-1);
+  const prior=iso(date).slice(0,7);
+  const rows=state.budgets.filter(b=>b.month===prior&&!state.budgets.some(c=>c.month===month&&c.category===b.category));
+  if(!rows.length){notify('No missing category limits to copy.');return}
+  if(save({...state,budgets:[...state.budgets,...rows.map(b=>({...b,id:uid(),month}))]}))notify('Copied '+rows.length+' category limits.');
+}
+document.addEventListener('click',e=>{
+  const action=e.target.closest('[data-do]')?.dataset.do;
+  if(!action)return;
+  const [verb,group,id]=action.split(':');
+  if(verb==='new'||verb==='edit')editor(group,id);
+  if(verb==='cancel')dialog.close();
+  if(verb==='delete')remove();
+  if(verb==='pay')payBill(id);
+  if(verb==='copy')copyBudgets();
+  if(verb==='csv')exportCsv();
+  if(verb==='clearfilters'){filter={q:'',type:'',account:'',month:''};render()}
+  if(verb==='template')download('veora-template.csv',columns+'\n2026-12-01,Example,120.00,expense,Food,Cash,,\n','text/csv');
+  if(verb==='backup')download('veora-backup.json',JSON.stringify(state,null,2),'application/json');
+  if(verb==='reset'&&confirm('Clear all records in this workspace? Export a backup first if you want to keep them.')){if(save({...blank(),dark:state.dark}))notify('Blank workspace ready.')}
+  if(verb==='import'||verb==='restore'){
+    const f=$('#file');f.value='';f.accept=verb==='import'?'.csv,text/csv':'.json,application/json';f.dataset.mode=verb;f.click();
+  }
+});
+$('#file').addEventListener('change',async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{if(file.size>10000000)throw Error('Choose a file under 10 MB.');const raw=await file.text();if(e.target.dataset.mode==='import')importCsv(raw);else restore(raw)}catch(err){notify(err.message)}
+});
+$('#theme').addEventListener('click',()=>save({...state,dark:!state.dark}));
+document.addEventListener('change',e=>{
+  if(e.target.id==='month'){if(e.target.value){month=e.target.value;render()}else e.target.value=month}
+  if(e.target.id==='txmonth'){filter.month=e.target.value;render()}
+  if(e.target.id==='typefilter'){filter.type=e.target.value;render()}
+  if(e.target.id==='accountfilter'){filter.account=e.target.value;render()}
+  if(e.target.form===form&&e.target.name==='type'){
+    const data=Object.fromEntries(new FormData(form));
+    editor('tx',editing.id,data.type);
+    for(const k of ['name','amount','date','note','account'])form.elements[k].value=data[k];
+  }
+});
+document.addEventListener('input',e=>{
+  if(e.target.id!=='search')return;
+  filter.q=e.target.value;const q=filter.q.toLowerCase();
+  $('#ledger').innerHTML=ledger(sorted(state.tx.filter(t=>(!filter.month||t.date.startsWith(filter.month))&&(!filter.type||t.type===filter.type)&&(!filter.account||t.account===filter.account||t.to===filter.account)&&[t.name,t.category,t.note].join(' ').toLowerCase().includes(q))));
+});
+function payoff(principal,rate,payment){
+  let balance=principal,interestTotal=0;
+  for(let i=1;i<=1200;i++){
+    const interest=Math.round(balance*rate);
+    if(payment<=interest)return null;
+    interestTotal+=interest;
+    balance-=payment-interest;
+    if(balance<=0)return {months:i,interest:interestTotal};
+  }
+  return null;
+}
+document.addEventListener('submit',e=>{
+  if(e.target.id==='categories'){
+    e.preventDefault();
+    const category=String(new FormData(e.target).get('category')).trim();
+    if(!category||availableCategories().some(c=>c.toLowerCase()===category.toLowerCase())){notify('Enter a new category name.');return}
+    if(save({...state,categories:[...(state.categories||[]),category]}))notify('Category added.');
+    return;
+  }
+  if(e.target.id!=='debt')return;
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(e.target)), principal=cents(d.balance), rate=Number(d.apr)/1200, payment=cents(d.payment), extra=cents(d.extra);
+  const base=payoff(principal,rate,payment), result=payoff(principal,rate,payment+extra);
+  debtResult=result?'<strong>'+result.months+' months</strong><p>Estimated interest '+money(result.interest)+'</p><p>Estimated total paid '+money(principal+result.interest)+'</p>'+(extra&&base?'<p class="good">'+(base.months-result.months)+' months earlier · '+money(base.interest-result.interest)+' less interest</p>':''):'<p class="bad">This payment does not clear the balance within the calculation window. Enter a higher monthly payment.</p>';
+  $('#result').innerHTML=debtResult;
+});
+window.addEventListener('hashchange',render);
+window.addEventListener('storage',e=>{if(e.key===key&&e.newValue){state=JSON.parse(e.newValue);render()}});
+save();
+</script></body></html>
